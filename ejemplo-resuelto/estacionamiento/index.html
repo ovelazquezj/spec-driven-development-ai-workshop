@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!-- Cobro del estacionamiento — pantalla de la caseta. FR-02-001, FR-02-002, FR-02-003, FR-02-004, FR-02-010; DD-012, DD-013, DD-015, DD-016, DD-018 -->
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cobro del estacionamiento</title>
+  <!-- DD-018: estilo interno -->
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 28rem;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      color: #1a1a1a;
+    }
+    h1 { font-size: 1.4rem; }
+    .campo { display: flex; flex-direction: column; margin-bottom: 1rem; }
+    .campo label { font-weight: 600; margin-bottom: 0.25rem; }
+    .campo input { font-size: 1rem; padding: 0.4rem; }
+    .casilla { margin-bottom: 1rem; }
+    .casilla label { font-weight: 600; }
+    button { font-size: 1rem; padding: 0.5rem 1.25rem; }
+    #resultado { margin-top: 1.5rem; min-height: 2rem; font-size: 1.25rem; }
+    #resultado .total { font-weight: 700; }
+    #resultado .error { color: #a40000; }
+  </style>
+</head>
+<body>
+  <h1>Cobro del estacionamiento</h1>
+
+  <!-- FR-02-001, DD-012, DD-013: formulario sin validación nativa; campos vacíos al abrir -->
+  <form id="formulario" novalidate>
+    <div class="campo">
+      <label for="entrada">Entrada</label>
+      <input type="datetime-local" id="entrada" name="entrada">
+    </div>
+    <div class="campo">
+      <label for="salida">Salida</label>
+      <input type="datetime-local" id="salida" name="salida">
+    </div>
+    <div class="casilla">
+      <input type="checkbox" id="boletoPerdido" name="boletoPerdido">
+      <label for="boletoPerdido">Boleto perdido</label>
+    </div>
+    <button type="submit">Calcular</button>
+  </form>
+
+  <!-- FR-02-001: zona de resultado, vacía al abrir -->
+  <div id="resultado"></div>
+
+  <!-- DD-018: logica.js va antes del script de la pantalla -->
+  <script src="logica.js"></script>
+  <!-- FR-02-002, FR-02-003, FR-02-004, FR-02-010, DD-001, DD-012, DD-015, DD-016 -->
+  <script>
+    (function () {
+      "use strict";
+      var formulario = document.getElementById("formulario");
+      var entrada = document.getElementById("entrada");
+      var salida = document.getElementById("salida");
+      var boletoPerdido = document.getElementById("boletoPerdido");
+      var zona = document.getElementById("resultado");
+
+      // FR-02-010, DD-015: vacía la zona de resultado.
+      function vaciarZona() {
+        while (zona.firstChild) zona.removeChild(zona.firstChild);
+      }
+
+      // FR-02-004, DD-016: cada línea es un elemento nuevo con texto plano.
+      function agregarLinea(texto, clase) {
+        var p = document.createElement("p");
+        p.className = clase;
+        p.textContent = texto;
+        zona.appendChild(p);
+      }
+
+      // FR-02-002, FR-02-003, DD-012: el envío (botón o Enter) no recarga la
+      // página; los textos pasan tal como están a presentarCobro (DD-001).
+      formulario.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+        var r = presentarCobro(entrada.value, salida.value, { boletoPerdido: boletoPerdido.checked });
+        vaciarZona();
+        if (r.estado === "total") {
+          agregarLinea(r.total, "total");
+        } else {
+          agregarLinea(r.mensaje, "error");
+        }
+      });
+
+      // FR-02-010, DD-015: editar un campo o la casilla vacía la zona.
+      formulario.addEventListener("input", vaciarZona);
+      formulario.addEventListener("change", vaciarZona);
+    })();
+  </script>
+</body>
+</html>

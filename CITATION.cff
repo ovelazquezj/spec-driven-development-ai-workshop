@@ -1,0 +1,43 @@
+cff-version: 1.2.0
+message: "Si usas o adaptas este material, cítalo así. / If you use or adapt this material, please cite it as below."
+title: "Spec-Driven Development (SDD) con IA: un producto que madura de la especificación a la auditoría / AI Spec-Driven Development Workshop"
+abstract: >-
+  Taller práctico de 4 horas de Spec-Driven Development (SDD) con IA. Cada pareja lleva su propia idea a un producto con
+  evidencia auditable: especifica en un chat gratuito con un prompt socrático (el chat pregunta, la pareja decide, el
+  cliente fija las reglas), coordina el trabajo en un repositorio de Git y construye con un agente de código (Copilot en
+  GitHub Codespaces), con verificación, revisión de seguridad (OWASP ASVS), relevo y control de cambios. Incluye el
+  guion del instructor, las guías del participante, el estándar, las plantillas, un ejemplo resuelto y una rúbrica y un
+  script de trazabilidad para evaluar proyectos construidos con IA.
+  A 4-hour hands-on Spec-Driven Development workshop with AI. Each pair takes its own idea to a product with auditable
+  evidence: they specify in a free chat with a Socratic prompt, coordinate through a Git repository and build with a
+  coding agent (Copilot in GitHub Codespaces), with verification, security review (OWASP ASVS), hand-off and change
+  control. It includes the instructor script, participant guides, the standard, templates, a solved example, and a
+  rubric and traceability script for assessing AI-built software projects.
+authors:
+  - family-names: "Velazquez Juarez"
+    given-names: "Omar Francisco"
+    orcid: "https://orcid.org/0009-0000-0741-7237"
+repository-code: "https://github.com/ovelazquezj/spec-driven-development-ai-workshop"
+date-released: 2026-12-03
+version: "4.0.0"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - spec-driven development
+  - desarrollo guiado por especificaciones
+  - AI coding agents
+  - agentes de IA
+  - GitHub Copilot
+  - Codespaces
+  - AGENTS.md
+  - OWASP ASVS
+  - requirements engineering
+  - ingeniería de requisitos
+  - change request
+  - traceability
+  - context engineering
+  - engineering education
+  - educación en ingeniería
+  - hand-off
+  - open science
