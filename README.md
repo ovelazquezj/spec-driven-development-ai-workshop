@@ -43,6 +43,22 @@ En parejas, cada participante lleva **su propia idea** (o el cobro de un estacio
 | [`ejemplo-resuelto/`](ejemplo-resuelto/) | El estacionamiento completo, de la idea al cambio del cliente, con su historial de Git |
 | [`docs/`](docs/) | El estándar del método y las fuentes citadas |
 
+## Para usar el método en tus proyectos: plugin para Claude Code
+Fuera del taller, el estándar STD-00 está empaquetado como un plugin de Claude Code, `sdd-ia`, para usar el método en cualquier proyecto:
+las 8 fases, los 7 documentos, los IDs, las plantillas, el prompt socrático y el script de auditoría de trazabilidad, generalizado a
+cualquier lenguaje. Trae un comando para cada paso (`/sdd-ia:iniciar`, `/sdd-ia:vision`, `/sdd-ia:srs`, `/sdd-ia:disenar`,
+`/sdd-ia:tareas`, `/sdd-ia:implementar T-nn`, `/sdd-ia:verificar`, `/sdd-ia:cr`, `/sdd-ia:relevo`, `/sdd-ia:auditar`) y pide
+confirmación humana antes de editar un documento con `estado: aprobado`: los cambios entran por un CR.
+
+Es un complemento **opcional**, recomendación del autor para quien ya usa Claude Code; no es un requisito del estándar. El taller no lo
+necesita: se imparte con un chat y Copilot en Codespaces, y los participantes trabajan con el kit.
+
+```
+/plugin marketplace add ovelazquezj/sdd-ia-plugin
+/plugin install sdd-ia@sdd-ia
+```
+Repositorio: [ovelazquezj/sdd-ia-plugin](https://github.com/ovelazquezj/sdd-ia-plugin) · código MIT; documentación y plantillas CC BY 4.0.
+
 ## Licencia y cita
 El código tiene licencia [MIT](LICENSE); las guías, plantillas y demás instrumentos, [CC BY 4.0](LICENSE-CC-BY-4.0.md).
 Si usas o adaptas este material, cítalo con [`CITATION.cff`](CITATION.cff).
