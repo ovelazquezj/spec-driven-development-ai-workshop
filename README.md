@@ -1,5 +1,7 @@
 # Spec-Driven Development (SDD) con IA · AI Spec-Driven Development Workshop
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25402264.svg)](https://doi.org/10.5281/zenodo.25402264)
+
 **Taller práctico de 4 horas: de la idea a un producto con evidencia auditable, trabajando con la IA como colaboradora.**
 **A 4-hour hands-on workshop: from an idea to a product with auditable evidence, working with AI as a collaborator.**
 
