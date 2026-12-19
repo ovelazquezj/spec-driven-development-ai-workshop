@@ -20,9 +20,7 @@ authors:
 repository-code: "https://github.com/ovelazquezj/spec-driven-development-ai-workshop"
 date-released: 2026-12-03
 version: "4.0.0"
-license:
-  - MIT
-  - CC-BY-4.0
+license: CC-BY-4.0
 keywords:
   - spec-driven development
   - desarrollo guiado por especificaciones
